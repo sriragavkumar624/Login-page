@@ -1,0 +1,33 @@
+<div class="signup-container">
+  <h2>Create Account</h2>
+
+  <form (ngSubmit)="onSignup()" #signupForm="ngForm">
+
+    <!-- Username -->
+    <input 
+      type="text" 
+      name="username" 
+      placeholder="Username" 
+      [(ngModel)]="username" 
+      required>
+
+    <!-- Email -->
+    <input 
+      type="email" 
+      name="email" 
+      placeholder="Email" 
+      [(ngModel)]="email" 
+      required>
+
+    <!-- Password -->
+    <input 
+      type="password" 
+      name="password" 
+      placeholder="Password" 
+      [(ngModel)]="password" 
+      required>
+
+    <button type="submit" class="signup-btn">Signup</button>
+
+  </form>
+</div>
