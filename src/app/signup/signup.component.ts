@@ -15,35 +15,50 @@ export class SignupComponent {
   email = '';
   password = '';
 
+  errorMessage: string = '';
+  successMessage: string = '';
+
   constructor(private router: Router) {}
 
   onSignup() {
+
+    if (!this.username || !this.email || !this.password) {
+      this.errorMessage = "All fields are required!";
+      this.successMessage = "";
+      return;
+    }
+
     const newUser = {
       username: this.username,
       email: this.email,
       password: this.password
     };
 
-    // Get existing users from localStorage
     let users = localStorage.getItem('users');
 
     if (users) {
-      // Convert existing data to array
       let userArray = JSON.parse(users);
 
-      // Add new user
-      userArray.push(newUser);
+      // Check if email is already used
+      let exists = userArray.find((u: any) => u.email === this.email);
+      if (exists) {
+        this.errorMessage = "Email already exists! Try logging in.";
+        this.successMessage = "";
+        return;
+      }
 
-      // Save back to localStorage
+      userArray.push(newUser);
       localStorage.setItem('users', JSON.stringify(userArray));
 
     } else {
-      // If no users exist yet
       localStorage.setItem('users', JSON.stringify([newUser]));
     }
 
-    alert("Signup successful! Data saved permanently in Local Storage.");
+    this.errorMessage = "";
+    this.successMessage = "Signup successful! Redirecting to login...";
 
-    this.router.navigate(['/login']);
+    setTimeout(() => {
+      this.router.navigate(['/login']);
+    }, 1500);
   }
 }

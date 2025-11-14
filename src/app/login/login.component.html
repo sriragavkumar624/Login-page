@@ -3,13 +3,18 @@
     <h2>LOGIN</h2>
 
     <form (ngSubmit)="onLogin()">
+     
+       <p style="color: red; text-align:center; margin-top:10px;">
+  {{ errorMessage }}
+</p> 
       <div class="input-box">
         <input type="email" placeholder="Email" [(ngModel)]="email" name="email" required>
       </div>
 
-      <div class="input-box">
-        <input type="password" placeholder="Password" [(ngModel)]="password" name="password" required>
+      <div class="input-box"> 
+        <input type="password" placeholder="Password" [(ngModel)]="password" name="password"  required>
       </div>
+       
 
       <div class="remember">
         <input type="checkbox" id="remember">
@@ -31,3 +36,7 @@
     </form>
   </div>
 </div>
+
+<!-- 🔥 Only errorMessage is shown -->
+<p style="color: red;">{{ errorMessage }}</p>
+<p style="color: green;">{{ successMessage }}</p>
